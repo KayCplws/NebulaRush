@@ -5,11 +5,11 @@ class Spawner:
         self.timer = 0
         self.interval = 30
 
-    def spawn(self):
+    def spawn(self, difficulty):
         self.timer += 1
 
-        if self.timer >= self.interval:
+        if self.timer >= max(10, self.interval - difficulty):
             self.timer = 0
-            return Asteroid()
+            return Asteroid(difficulty)
 
         return None

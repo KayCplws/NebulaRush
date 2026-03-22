@@ -2,7 +2,7 @@ import pygame
 
 class Menu:
     def __init__(self):
-        self.options = ["Jogar", "Sair"]
+        self.options = ["Jogar", "Controles", "Sair"]
         self.selected = 0
         self.font = pygame.font.SysFont(None, 40)
 

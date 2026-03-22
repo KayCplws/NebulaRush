@@ -6,7 +6,7 @@ class Player:
         self.speed = 5
 
     def handle_input(self, event):
-        pass  # não usamos evento direto aqui
+        pass
 
     def update(self):
         keys = pygame.key.get_pressed()
