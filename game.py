@@ -1,9 +1,10 @@
 import pygame
 import sys
+import os
+import random
 
 from menu import Menu
 from player import Player
-from asteroid import Asteroid
 from spawner import Spawner
 
 class Game:
@@ -21,6 +22,30 @@ class Game:
 
         self.score = 0
         self.font = pygame.font.SysFont(None, 30)
+
+        self.asteroid_images = []
+
+        # BACKGROUND
+        self.bg_menu = pygame.image.load("assets/background_menu.png").convert()
+        self.bg_game = pygame.image.load("assets/background_play.png").convert()
+        self.bg_gameover = pygame.image.load("assets/background_gameover.png").convert()
+
+        # SCREEN SIZE
+        self.bg_menu = pygame.transform.scale(self.bg_menu, (800, 600))
+        self.bg_game = pygame.transform.scale(self.bg_game, (800, 600))
+        self.bg_gameover = pygame.transform.scale(self.bg_gameover, (800, 600))
+
+        # MUSIC
+
+
+        path = "assets/Asteroid"
+
+        for file in os.listdir(path):
+            img = pygame.image.load(f"{path}/{file}").convert_alpha()
+            img = pygame.transform.scale(img, (40, 40))
+            self.asteroid_images.append(img)
+
+        self.heart_img = pygame.image.load("assets/heart.png").convert_alpha()
 
     def handle_input(self, event):
         if self.state == "menu":
@@ -59,7 +84,8 @@ class Game:
                 self.score_timer = 0
             difficulty = self.score // 200
 
-            new_asteroid = self.spawner.spawn(difficulty)
+            image = random.choice(self.asteroid_images)
+            new_asteroid = self.spawner.spawn(difficulty, image)
             if new_asteroid:
                 self.asteroids.append(new_asteroid)
 
@@ -72,6 +98,7 @@ class Game:
                     self.asteroids.remove(asteroid)
 
                     if self.lives <= 0:
+                        pygame.time.delay(500)
                         self.state = "game_over"
 
             self.asteroids = [a for a in self.asteroids if a.rect.y < 600]
@@ -83,13 +110,28 @@ class Game:
             self.hit_timer -= 1
             return
 
-        screen.fill((0, 0, 0))
+        # BACKGROUNDS
+        if self.state == "menu":
+            screen.blit(self.bg_menu, (0, 0))
 
+        elif self.state == "playing":
+            screen.blit(self.bg_game, (0, 0))
+
+        elif self.state == "game_over":
+            screen.blit(self.bg_gameover, (0, 0))
+
+        elif self.state == "controls":
+            screen.blit(self.bg_menu, (0, 0))
+
+        # STATES
         if self.state == "menu":
             self.menu.draw(screen)
 
         elif self.state == "playing":
             self.player.draw(screen)
+
+            for i in range(self.lives):
+                screen.blit(self.heart_img, (10 + i * 30, 40))
 
             for asteroid in self.asteroids:
                 asteroid.draw(screen)

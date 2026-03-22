@@ -2,7 +2,13 @@ import pygame
 
 class Player:
     def __init__(self):
-        self.rect = pygame.Rect(400, 500, 40, 40)
+        self.image = pygame.image.load("assets/player.png").convert_alpha()
+        self.image = pygame.transform.scale(self.image, (40, 40))
+
+        self.rect = self.image.get_rect()
+        self.rect.x = 400
+        self.rect.y = 500
+
         self.speed = 5
 
     def handle_input(self, event):
@@ -17,4 +23,4 @@ class Player:
             self.rect.x += self.speed
 
     def draw(self, screen):
-        pygame.draw.rect(screen, (0, 255, 0), self.rect)
+        screen.blit(self.image, self.rect)
