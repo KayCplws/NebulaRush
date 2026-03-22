@@ -2,7 +2,7 @@ import pygame
 
 class Menu:
     def __init__(self):
-        self.options = ["Jogar", "Controles", "Sair"]
+        self.options = ["Jogar", "Sair"]
         self.selected = 0
         self.font = pygame.font.SysFont(None, 40)
 
@@ -20,16 +20,10 @@ class Menu:
         return None
 
     def draw(self, screen):
-        screen.fill((0, 0, 0))
-
         title = self.font.render("NEBULA RUSH", True, (255, 255, 255))
-        screen.blit(title, (400 - title.get_width() // 2, 100))
+        screen.blit(title, (300, 100))
 
         for i, option in enumerate(self.options):
-            if i == self.selected:
-                color = (255, 255, 255)
-            else:
-                color = (150, 150, 150)
-
+            color = (255, 255, 255) if i == self.selected else (150, 150, 150)
             text = self.font.render(option, True, color)
-            screen.blit(text, (400 - text.get_width() // 2, 250 + i * 50))
+            screen.blit(text, (350, 250 + i * 50))
