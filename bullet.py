@@ -1,12 +1,13 @@
 import pygame
 
 class Bullet:
-    def __init__(self, x, y):
-        self.rect = pygame.Rect(x, y, 5, 10)
-        self.speed = -8
+    def __init__(self, x, y, image):
+        self.image = image
+        self.rect = self.image.get_rect(center=(x,y))
+        self.speed = -10
 
     def update(self):
         self.rect.y += self.speed
 
     def draw(self, screen):
-        pygame.draw.rect(screen, (255, 255, 0), self.rect)
+        screen.blit(self.image, self.rect)
